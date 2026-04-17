@@ -53,7 +53,7 @@ class TaggablePSR6PoolAdapter implements TaggableCacheItemPoolInterface
      * @param CacheItemPoolInterface $cachePool
      * @param CacheItemPoolInterface $tagStorePool
      */
-    private function __construct(CacheItemPoolInterface $cachePool, CacheItemPoolInterface $tagStorePool = null)
+    private function __construct(CacheItemPoolInterface $cachePool, ?CacheItemPoolInterface $tagStorePool = null)
     {
         $this->cachePool = $cachePool;
         if ($tagStorePool) {
@@ -69,7 +69,7 @@ class TaggablePSR6PoolAdapter implements TaggableCacheItemPoolInterface
      *
      * @return TaggableCacheItemPoolInterface
      */
-    public static function makeTaggable(CacheItemPoolInterface $cachePool, CacheItemPoolInterface $tagStorePool = null)
+    public static function makeTaggable(CacheItemPoolInterface $cachePool, ?CacheItemPoolInterface $tagStorePool = null)
     {
         if ($cachePool instanceof TaggableCacheItemPoolInterface && $tagStorePool === null) {
             return $cachePool;
